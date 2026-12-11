@@ -5,7 +5,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://my-geo-blog.inn730199.workers.dev"
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "My GEO Blog";
+export const SITE_NAME = "帕亞科技";
 export const SITE_DESCRIPTION =
   "專注於 SEO 與生成式引擎最佳化（GEO）的技術部落格。";
 export const SITE_LOCALE = "zh-TW";
