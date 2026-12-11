@@ -5,17 +5,33 @@ import { absoluteUrl } from "@/lib/site";
 // 靜態輸出需在建置時產生 sitemap.xml
 export const dynamic = "force-static";
 
+/** 官網固定頁面 */
+const STATIC_PAGES: { path: string; priority: number }[] = [
+  { path: "/about", priority: 0.7 },
+  { path: "/services", priority: 0.9 },
+  { path: "/blog", priority: 0.8 },
+  { path: "/faq", priority: 0.7 },
+  { path: "/contact", priority: 0.7 },
+];
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
   const latest = posts[0]?.updatedAt;
+  const latestDate = latest ? new Date(latest) : new Date();
 
   return [
     {
       url: absoluteUrl("/"),
-      lastModified: latest ? new Date(latest) : new Date(),
+      lastModified: latestDate,
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...STATIC_PAGES.map((page) => ({
+      url: absoluteUrl(page.path),
+      lastModified: page.path === "/blog" ? latestDate : undefined,
+      changeFrequency: "monthly" as const,
+      priority: page.priority,
+    })),
     ...posts.map((post) => ({
       url: absoluteUrl(`/blog/${post.slug}`),
       lastModified: new Date(post.updatedAt),

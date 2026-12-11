@@ -2,9 +2,25 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
 import remarkGfm from "remark-gfm";
-import { getPostBySlug, getPostSlugs, type PersonInfo, type Post } from "@/lib/posts";
-import { SITE_NAME, SITE_LOCALE, absoluteUrl } from "@/lib/site";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { PostCard } from "@/components/PostCard";
+import {
+  getAllPosts,
+  getPostBySlug,
+  getPostSlugs,
+  type PersonInfo,
+  type Post,
+} from "@/lib/posts";
+import {
+  SITE_NAME,
+  SITE_LOCALE,
+  absoluteUrl,
+  jsonLdString,
+  organizationJsonLd,
+} from "@/lib/site";
+import { createIdGenerator, extractToc, nodeText, type TocItem } from "@/lib/toc";
 
 // 純靜態輸出：只產生 generateStaticParams 回傳的文章，其餘路徑一律 404
 export const dynamicParams = false;
@@ -75,13 +91,10 @@ function buildJsonLd(post: Post) {
       mainEntityOfPage: { "@type": "WebPage", "@id": pageUrl },
       url: pageUrl,
       author: { "@id": authorId },
-      publisher: {
-        "@type": "Organization",
-        name: SITE_NAME,
-        url: absoluteUrl("/"),
-      },
+      publisher: { "@id": absoluteUrl("/#organization") },
     },
     personNode(post.author, authorId),
+    organizationJsonLd(),
   ];
 
   if (post.reviewer) {
@@ -120,6 +133,22 @@ function formatDate(date: string) {
   });
 }
 
+/** 文章目錄（h2 為第一層、h3 縮排） */
+function Toc({ items }: { items: TocItem[] }) {
+  return (
+    <details className="toc" open>
+      <summary className="toc__title">文章目錄</summary>
+      <ol>
+        {items.map((item) => (
+          <li key={item.id} className={item.level === 3 ? "toc__sub" : undefined}>
+            <a href={`#${item.id}`}>{item.text}</a>
+          </li>
+        ))}
+      </ol>
+    </details>
+  );
+}
+
 export default async function BlogPostPage({
   params,
 }: PageProps<"/blog/[slug]">) {
@@ -128,79 +157,150 @@ export default async function BlogPostPage({
   if (!post) notFound();
 
   const jsonLd = buildJsonLd(post);
+  const toc = extractToc(post.content);
+  const hasToc = toc.length >= 2;
+  const related = getAllPosts()
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 3);
+
+  // h2、h3 加上與目錄相同的錨點 id
+  const nextId = createIdGenerator();
+  const mdxComponents = {
+    h2: (props: ComponentProps<"h2">) => (
+      <h2 {...props} id={nextId(nodeText(props.children))} />
+    ),
+    h3: (props: ComponentProps<"h3">) => (
+      <h3 {...props} id={nextId(nodeText(props.children))} />
+    ),
+  };
 
   return (
-    <main className="mx-auto w-full max-w-3xl px-6 py-16">
+    <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
-        }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
-      <nav className="mb-8 text-sm">
-        <Link href="/" className="text-zinc-500 hover:underline">
-          ← 回到文章列表
-        </Link>
-      </nav>
+      <Breadcrumbs
+        items={[{ name: "文章專欄", href: "/blog" }, { name: post.title }]}
+      />
 
-      <article>
-        <header className="mb-10 border-b border-zinc-200 pb-8 dark:border-zinc-800">
-          <h1 className="text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-            {post.title}
-          </h1>
-          <p className="mt-4 text-lg text-zinc-600 dark:text-zinc-400">
-            {post.description}
+      <article className="single-post container section">
+        <header className="single-post__header">
+          <p className="single-post__cats">
+            <Link className="tag" href="/blog">
+              文章專欄
+            </Link>
           </p>
-          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-sm text-zinc-600 dark:text-zinc-400">
-            <dt>作者</dt>
-            <dd>
-              {post.author.name}
-              {post.author.jobTitle && `（${post.author.jobTitle}）`}
-            </dd>
+          <h1 className="single-post__title">{post.title}</h1>
+          <p className="single-post__desc">{post.description}</p>
+          <ul className="post-meta">
+            <li>
+              作者：
+              <a href="#author">
+                {post.author.name}
+                {post.author.jobTitle && `（${post.author.jobTitle}）`}
+              </a>
+            </li>
             {post.reviewer && (
-              <>
-                <dt>審閱</dt>
-                <dd>
-                  {post.reviewer.name}
-                  {post.reviewer.jobTitle && `（${post.reviewer.jobTitle}）`}
-                </dd>
-              </>
+              <li>
+                審閱：{post.reviewer.name}
+                {post.reviewer.jobTitle && `（${post.reviewer.jobTitle}）`}
+              </li>
             )}
-            <dt>發布</dt>
-            <dd>
-              <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
-            </dd>
-            <dt>更新</dt>
-            <dd>
-              <time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
-            </dd>
-          </dl>
+            <li>
+              發布：<time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+            </li>
+            <li>
+              更新：<time dateTime={post.updatedAt}>{formatDate(post.updatedAt)}</time>
+            </li>
+          </ul>
         </header>
 
-        <div className="prose-content">
-          <MDXRemote
-            source={post.content}
-            options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
-          />
-        </div>
+        <div className={`single-post__layout${hasToc ? " has-toc" : ""}`}>
+          {hasToc && (
+            <aside className="single-post__toc" aria-label="文章目錄">
+              <Toc items={toc} />
+            </aside>
+          )}
 
-        {post.faqs.length > 0 && (
-          <section className="mt-12 border-t border-zinc-200 pt-8 dark:border-zinc-800">
-            <h2 className="mb-6 text-2xl font-semibold">常見問題</h2>
-            <dl className="space-y-6">
-              {post.faqs.map((faq) => (
-                <div key={faq.question}>
-                  <dt className="font-semibold">{faq.question}</dt>
-                  <dd className="mt-2 text-zinc-700 dark:text-zinc-300">
-                    {faq.answer}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-        )}
+          <div className="single-post__body">
+            <div className="entry-content">
+              <MDXRemote
+                source={post.content}
+                components={mdxComponents}
+                options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+              />
+            </div>
+
+            {post.faqs.length > 0 && (
+              <section className="post-faq" aria-labelledby="faq-title">
+                <h2 id="faq-title">常見問題</h2>
+                {post.faqs.map((faq) => (
+                  <details key={faq.question}>
+                    <summary>{faq.question}</summary>
+                    <p>{faq.answer}</p>
+                  </details>
+                ))}
+              </section>
+            )}
+
+            <section className="related-services" aria-labelledby="related-services-title">
+              <h2 id="related-services-title" className="h3">
+                需要協助導入 AI 嗎？
+              </h2>
+              <p>
+                帕亞科技提供 AI 競賽平台、AI 解決方案與顧問、AI 機器人等服務，歡迎了解。
+              </p>
+              <p className="related-services__actions">
+                <Link className="btn btn--small" href="/services">
+                  查看服務項目
+                </Link>
+                <Link className="btn btn--small btn--ghost" href="/contact">
+                  聯絡我們
+                </Link>
+              </p>
+            </section>
+
+            <aside className="author-box" id="author" aria-label="作者簡介">
+              <span className="author-box__avatar" aria-hidden="true">
+                {post.author.name.slice(0, 1)}
+              </span>
+              <div>
+                <p className="author-box__name">
+                  {post.author.url ? (
+                    <a href={post.author.url} rel="author">
+                      {post.author.name}
+                    </a>
+                  ) : (
+                    post.author.name
+                  )}
+                </p>
+                <p className="author-box__bio">
+                  {post.author.jobTitle ?? "作者"}
+                  {post.reviewer &&
+                    `・本文經 ${post.reviewer.name}${
+                      post.reviewer.jobTitle ? `（${post.reviewer.jobTitle}）` : ""
+                    }審閱`}
+                </p>
+              </div>
+            </aside>
+          </div>
+        </div>
       </article>
-    </main>
+
+      {related.length > 0 && (
+        <div className="container section section--related">
+          <section className="related-posts" aria-labelledby="related-posts-title">
+            <h2 id="related-posts-title">相關文章</h2>
+            <div className="card-grid">
+              {related.map((p) => (
+                <PostCard key={p.slug} post={p} heading="h3" />
+              ))}
+            </div>
+          </section>
+        </div>
+      )}
+    </>
   );
 }
