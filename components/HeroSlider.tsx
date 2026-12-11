@@ -14,7 +14,7 @@ export function HeroSlider({
   heading,
 }: {
   slides: HeroSlide[];
-  /** 全頁唯一的 h1：固定顯示、不隨輪播切換（各張標題使用 p） */
+  /** 全頁唯一的 h1：固定顯示、不隨輪播切換（各張大字標題使用 h2） */
   heading: string;
 }) {
   const [index, setIndex] = useState(0);
@@ -75,8 +75,8 @@ export function HeroSlider({
             )}
             <div className="hero__content">
               <div className="hero__inner">
-                {/* 用 p：輪播切換時不會出現多個標題，h1 只有上方固定的一個 */}
-                <p className="hero__title">{slide.title}</p>
+                {/* h1 只有上方固定的品牌標語；各張大字標題為 h2 */}
+                <h2 className="hero__title">{slide.title}</h2>
                 <p className="hero__subtitle">{slide.subtitle}</p>
                 <Link
                   className="btn hero__btn"

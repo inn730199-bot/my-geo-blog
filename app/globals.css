@@ -1112,6 +1112,15 @@ a.tag:hover {
   display: grid;
   gap: 28px;
 }
+/* 服務項目頁的兩大主軸（AI教育平台／人工智慧產品） */
+.service-pillar {
+  margin-top: 56px;
+  scroll-margin-top: 20px;
+}
+.service-pillar__intro {
+  max-width: 760px;
+  margin: 0 0 28px;
+}
 .service-card--wide {
   scroll-margin-top: 20px;
 }

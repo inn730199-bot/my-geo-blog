@@ -12,7 +12,8 @@ import {
   pageMetadata,
 } from "@/lib/site";
 
-const DESCRIPTION = "整理客戶最常詢問帕亞科技的問題：服務內容、導入 AI 的方式與諮詢流程。";
+const DESCRIPTION =
+  "整理客戶最常詢問帕亞科技的問題：AI教育平台的特色、人工智慧產品與服務內容、導入 AI 的方式與諮詢流程。";
 
 export const metadata: Metadata = pageMetadata("常見問題", DESCRIPTION, "/faq");
 

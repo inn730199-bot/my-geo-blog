@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ContactList } from "@/components/ContactList";
 import { HeroSlider } from "@/components/HeroSlider";
@@ -9,17 +10,25 @@ import {
   COMPANY,
   COMPANY_FAQS,
   HERO_SLIDES,
+  HOME_H1,
+  HOME_TITLE,
   ORGANIZATION_ID,
   SERVICES,
   SITE_DESCRIPTION,
   SITE_LOCALE,
-  SITE_NAME,
   WEBSITE_ID,
   absoluteUrl,
   jsonLdString,
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/site";
+
+// 首頁標題不套用內頁的 title.template；keywords 由 layout 提供
+export const metadata: Metadata = {
+  title: { absolute: HOME_TITLE },
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+};
 
 /** 首頁：幻燈片（含全頁唯一 h1）→ 公司介紹 → 服務項目 → 最新消息 → 聯絡我們 */
 export default function Home() {
@@ -35,7 +44,7 @@ export default function Home() {
         "@type": "WebPage",
         "@id": absoluteUrl("/#webpage"),
         url: absoluteUrl("/"),
-        name: SITE_NAME,
+        name: HOME_TITLE,
         description: SITE_DESCRIPTION,
         inLanguage: SITE_LOCALE,
         isPartOf: { "@id": WEBSITE_ID },
@@ -65,7 +74,7 @@ export default function Home() {
 
       <HeroSlider
         slides={HERO_SLIDES}
-        heading={`${COMPANY.brandName}｜${COMPANY.tagline}`}
+        heading={HOME_H1}
       />
 
       <section className="section home-intro" id="about" aria-labelledby="home-about-title">

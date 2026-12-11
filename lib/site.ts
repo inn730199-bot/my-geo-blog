@@ -6,8 +6,24 @@ export const SITE_URL = (
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "帕亞科技";
+/** 內頁標題後綴（title.template：%s｜帕亞科技 PAIA TECHNOLOGY） */
+export const SITE_TITLE_SUFFIX = "帕亞科技 PAIA TECHNOLOGY";
+/** 首頁 <title>：品牌名＋兩大核心關鍵字 */
+export const HOME_TITLE = "帕亞科技 PAIA TECHNOLOGY｜AI教育平台與人工智慧產品服務";
+/** 首頁頂部品牌標語（全頁唯一的 h1） */
+export const HOME_H1 = "帕亞科技 PAIA TECHNOLOGY｜專業 AI教育平台與人工智慧產品服務";
 export const SITE_DESCRIPTION =
-  "帕亞科技是位於台南的人工智慧公司，提供 PAIA 人工智慧競賽平台、AI 解決方案與顧問、AI 機器人等 AI 產品與服務。";
+  "帕亞科技（PAIA TECHNOLOGY）專注於開發企業級人工智慧產品與專業 AI教育平台，提供學校與企業 AI 實作教學、PAIA Arena 競賽系統與客製化 AI 機器人解決方案。";
+/** 核心 SEO 關鍵字（全站 keywords metadata） */
+/** 導覽列 Logo 圖片的 alt（含品牌與核心關鍵字） */
+export const LOGO_ALT = "帕亞科技 PAIA TECHNOLOGY｜AI教育平台與人工智慧產品";
+export const SITE_KEYWORDS = [
+  "帕亞科技",
+  "PAIA TECHNOLOGY",
+  "AI教育平台",
+  "人工智慧產品",
+  "PAIA Arena",
+];
 export const SITE_LOCALE = "zh-TW";
 
 export function absoluteUrl(path = "/"): string {
@@ -21,11 +37,11 @@ export function absoluteUrl(path = "/"): string {
 export const COMPANY = {
   name: "帕亞科技",
   nameEn: "PAIA Technology",
-  /** 中英文完整品牌名稱（Logo alt、結構化資料用） */
+  /** 中英文完整品牌名稱（結構化資料用） */
   brandName: "帕亞科技 PAIA TECHNOLOGY",
-  /** 核心業務說明（Organization / WebSite 結構化資料用） */
+  /** 核心業務說明（Organization 結構化資料用），含三大核心關鍵字 */
   businessSummary:
-    "帕亞科技（PAIA TECHNOLOGY）是位於台灣台南的人工智慧公司，提供 PAIA 人工智慧競賽平台、AI 解決方案與顧問服務，以及為醫院與工廠開發的 AI 機器人，陪伴客戶從需求釐清、規劃、建置到上線維護。",
+    "帕亞科技（PAIA TECHNOLOGY）是位於台灣台南的人工智慧公司，以兩大主軸服務客戶：專業 AI教育平台——PAIA Arena 人工智慧競賽系統與學校、企業 AI 實作教學；以及企業級人工智慧產品——AI 解決方案與顧問服務、為醫院與工廠客製化開發的 AI 機器人，陪伴客戶從需求釐清、規劃、建置到上線維護。",
   tagline: "我們提供AI人工智慧產品與服務",
   logo: "/images/logo.png",
   postal: "701",
@@ -154,6 +170,16 @@ export const COMPANY_FAQS = [
       "我們提供三大服務：PAIA 人工智慧競賽平台、AI 解決方案與顧問、AI 機器人。",
   },
   {
+    question: "帕亞科技的 AI教育平台有哪些特色？",
+    answer:
+      "帕亞科技的 AI教育平台以 PAIA Arena 人工智慧競賽系統為核心，提供線上題目、練習環境、競賽活動與成績紀錄，讓學習者在真實題目中動手實作、累積經驗，而不只是聽講。平台適合學校、教育單位與企業內訓使用，我們也提供學校與企業的 AI 實作教學，協助老師與講師規劃課程與競賽活動。",
+  },
+  {
+    question: "帕亞科技提供哪些人工智慧產品？",
+    answer:
+      "帕亞科技的人工智慧產品分為三類：一、PAIA Arena 人工智慧競賽系統，供教學與人才培育使用；二、AI 解決方案與顧問，依企業的流程與資料現況，規劃並建置 AI 應用軟體與網頁，並負責上線後維護；三、AI 機器人，依醫院或工廠的現場需求，客製化開發能協助完成工作項目的機器人。",
+  },
+  {
     question: "公司沒有 AI 人才，也能導入 AI 嗎？",
     answer:
       "可以。我們會先了解您的流程與資料現況，再建議合適的做法，並協助建置、教育訓練與後續維護。",
@@ -220,6 +246,11 @@ export function organizationJsonLd() {
     },
     areaServed: { "@type": "Country", name: "Taiwan" },
     knowsAbout: [
+      "帕亞科技",
+      "AI教育平台",
+      "人工智慧產品",
+      "PAIA Arena",
+      "AI 實作教學",
       "人工智慧",
       "AI 競賽平台",
       "AI 解決方案",

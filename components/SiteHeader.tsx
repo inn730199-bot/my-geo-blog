@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { Icon } from "@/components/Icon";
 import { useHydrated } from "@/lib/hooks";
-import { COMPANY, NAV_ITEMS, type NavItem } from "@/lib/site";
+import { COMPANY, LOGO_ALT, NAV_ITEMS, type NavItem } from "@/lib/site";
 
 function isCurrent(item: NavItem, pathname: string) {
   if (item.external || item.href.startsWith("/#")) return false;
@@ -49,7 +49,7 @@ export function SiteHeader() {
               <Image
                 className="text-logo__img"
                 src={COMPANY.logo}
-                alt={COMPANY.brandName}
+                alt={LOGO_ALT}
                 width={800}
                 height={593}
                 priority
