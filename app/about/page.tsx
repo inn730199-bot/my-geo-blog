@@ -37,7 +37,7 @@ export default function AboutPage() {
           </ul>
           <h2>服務範圍</h2>
           <p>
-            我們的三大服務為 PAIA 人工智慧競賽平台、AI 解決方案與顧問、AI
+            我們的三大服務為 AI教育平台（PAIA 人工智慧競賽平台）、AI 解決方案與顧問、AI
             機器人。詳細內容請見<Link href="/services">服務項目</Link>。
           </p>
         </div>

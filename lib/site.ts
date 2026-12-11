@@ -100,7 +100,7 @@ export const NAV_ITEMS: NavItem[] = [
 export const SERVICES = [
   {
     id: "paia-platform",
-    title: "PAIA 人工智慧競賽平台",
+    title: "AI教育平台",
     desc: "提供 AI 競賽與練習的線上環境，讓學習者在真實題目中累積實作經驗。",
     audience: "學校、教育單位、企業內訓、想自學 AI 的學習者",
     scope: "線上題目、練習環境、競賽活動與成績紀錄",
@@ -167,7 +167,7 @@ export const COMPANY_FAQS = [
   {
     question: "帕亞科技提供哪些服務？",
     answer:
-      "我們提供三大服務：PAIA 人工智慧競賽平台、AI 解決方案與顧問、AI 機器人。",
+      "我們提供三大服務：AI教育平台（PAIA 人工智慧競賽平台）、AI 解決方案與顧問、AI 機器人。",
   },
   {
     question: "帕亞科技的 AI教育平台有哪些特色？",
