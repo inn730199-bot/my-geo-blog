@@ -23,10 +23,10 @@
     system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
   --fs-body: 17px;
-  /* 標誌高度；公司名稱字級依此等比例計算，讓文字與圖片等高 */
+  /* 標誌高度；公司名稱字級依此等比例計算（文字在圖片高度內垂直置中） */
   --logo-mark: 104px;
-  --fs-logo: calc(var(--logo-mark) * 0.74);
-  --fs-logo-en: calc(var(--logo-mark) * 0.13);
+  --fs-logo: calc(var(--logo-mark) * 0.48);
+  --fs-logo-en: calc(var(--logo-mark) * 0.12);
   --fs-nav: 17px;
   --fs-nav-en: 11px;
   --fs-hero: 48px;
@@ -1289,7 +1289,7 @@ a.tag:hover {
 @media (max-width: 900px) {
   :root {
     --logo-mark: 52px;
-    --fs-logo: calc(var(--logo-mark) * 0.68);
+    --fs-logo: calc(var(--logo-mark) * 0.52);
     --fs-logo-en: 10px;
   }
   body {
