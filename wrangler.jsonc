@@ -1,0 +1,10 @@
+{
+  "name": "my-geo-blog",
+  "compatibility_date": "2026-12-11",
+  "assets": {
+    // `npm run build`（output: 'export'）產生的純靜態檔案
+    "directory": "./out"
+    // 若想讓不存在的網址顯示 out/404.html，可取消下一行註解（記得在上一行結尾補逗號）
+    // "not_found_handling": "404-page"
+  }
+}
