@@ -7,7 +7,7 @@ export const SITE_URL = (
 
 export const SITE_NAME = "帕亞科技";
 export const SITE_DESCRIPTION =
-  "專注於 SEO 與生成式引擎最佳化（GEO）的技術部落格。";
+  "帕亞科技是位於台南的人工智慧公司，提供 PAIA 人工智慧競賽平台、AI 解決方案與顧問、AI 機器人等 AI 產品與服務。";
 export const SITE_LOCALE = "zh-TW";
 
 export function absoluteUrl(path = "/"): string {
