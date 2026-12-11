@@ -9,7 +9,7 @@ export const dynamic = "force-static";
 const STATIC_PAGES: { path: string; priority: number }[] = [
   { path: "/about", priority: 0.7 },
   { path: "/services", priority: 0.9 },
-  { path: "/blog", priority: 0.8 },
+  { path: "/articles", priority: 0.8 },
   { path: "/faq", priority: 0.7 },
   { path: "/contact", priority: 0.7 },
 ];
@@ -28,12 +28,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     ...STATIC_PAGES.map((page) => ({
       url: absoluteUrl(page.path),
-      lastModified: page.path === "/blog" ? latestDate : undefined,
+      lastModified: page.path === "/articles" ? latestDate : undefined,
       changeFrequency: "monthly" as const,
       priority: page.priority,
     })),
     ...posts.map((post) => ({
-      url: absoluteUrl(`/blog/${post.slug}`),
+      url: absoluteUrl(`/articles/${post.slug}`),
       lastModified: new Date(post.updatedAt),
       changeFrequency: "monthly" as const,
       priority: 0.8,

@@ -31,12 +31,12 @@ export function generateStaticParams() {
 
 export async function generateMetadata({
   params,
-}: PageProps<"/blog/[slug]">): Promise<Metadata> {
+}: PageProps<"/articles/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) return {};
 
-  const url = `/blog/${post.slug}`;
+  const url = `/articles/${post.slug}`;
   return {
     title: post.title,
     description: post.description,
@@ -75,7 +75,7 @@ function personNode(person: PersonInfo, id: string) {
 }
 
 function buildJsonLd(post: Post) {
-  const pageUrl = absoluteUrl(`/blog/${post.slug}`);
+  const pageUrl = absoluteUrl(`/articles/${post.slug}`);
   const authorId = `${pageUrl}#author`;
   const reviewerId = `${pageUrl}#reviewer`;
 
@@ -151,7 +151,7 @@ function Toc({ items }: { items: TocItem[] }) {
 
 export default async function BlogPostPage({
   params,
-}: PageProps<"/blog/[slug]">) {
+}: PageProps<"/articles/[slug]">) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
@@ -182,13 +182,13 @@ export default async function BlogPostPage({
       />
 
       <Breadcrumbs
-        items={[{ name: "文章專欄", href: "/blog" }, { name: post.title }]}
+        items={[{ name: "文章專欄", href: "/articles" }, { name: post.title }]}
       />
 
       <article className="single-post container section">
         <header className="single-post__header">
           <p className="single-post__cats">
-            <Link className="tag" href="/blog">
+            <Link className="tag" href="/articles">
               文章專欄
             </Link>
           </p>

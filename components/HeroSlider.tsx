@@ -9,7 +9,14 @@ import type { HeroSlide } from "@/lib/site";
 const INTERVAL = 6000;
 
 /** 首頁幻燈片（滿版 16:6、淡入淡出；所有文字都在靜態 HTML 中，對 SEO 友善） */
-export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
+export function HeroSlider({
+  slides,
+  heading,
+}: {
+  slides: HeroSlide[];
+  /** 全頁唯一的 h1：固定顯示、不隨輪播切換（各張標題使用 p） */
+  heading: string;
+}) {
   const [index, setIndex] = useState(0);
   // null = 使用者還沒按過暫停鍵：偏好減少動態效果的使用者預設暫停
   const [userPaused, setUserPaused] = useState<boolean | null>(null);
@@ -33,14 +40,16 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
   return (
     <section
       className="hero"
-      aria-roledescription="carousel"
-      aria-label="精選介紹"
+      aria-labelledby="home-h1"
       onMouseEnter={() => setHovering(true)}
       onMouseLeave={() => setHovering(false)}
       onFocus={() => setHovering(true)}
       onBlur={() => setHovering(false)}
     >
-      <div className="hero__track">
+      <h1 id="home-h1" className="hero__heading">
+        {heading}
+      </h1>
+      <div className="hero__track" aria-roledescription="carousel" aria-label="精選介紹">
         {slides.map((slide, i) => (
           <div
             key={slide.title}
@@ -64,7 +73,7 @@ export function HeroSlider({ slides }: { slides: HeroSlide[] }) {
             />
             <div className="hero__content">
               <div className="hero__inner">
-                {/* 用 p 而非 h2：讓頁面第一個標題維持是公司介紹的 h1 */}
+                {/* 用 p：輪播切換時不會出現多個標題，h1 只有上方固定的一個 */}
                 <p className="hero__title">{slide.title}</p>
                 <p className="hero__subtitle">{slide.subtitle}</p>
                 <Link

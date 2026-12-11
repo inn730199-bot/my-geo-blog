@@ -21,6 +21,11 @@ export function absoluteUrl(path = "/"): string {
 export const COMPANY = {
   name: "帕亞科技",
   nameEn: "PAIA Technology",
+  /** 中英文完整品牌名稱（Logo alt、結構化資料用） */
+  brandName: "帕亞科技 PAIA TECHNOLOGY",
+  /** 核心業務說明（Organization / WebSite 結構化資料用） */
+  businessSummary:
+    "帕亞科技（PAIA TECHNOLOGY）是位於台灣台南的人工智慧公司，提供 PAIA 人工智慧競賽平台、AI 解決方案與顧問服務，以及為醫院與工廠開發的 AI 機器人，陪伴客戶從需求釐清、規劃、建置到上線維護。",
   tagline: "我們提供AI人工智慧產品與服務",
   logo: "/images/logo.png",
   postal: "701",
@@ -60,10 +65,10 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { label: "最新消息", en: "INFORMATION", href: "/#news" },
+  // 每個選單項目都指向可被搜尋引擎個別收錄的獨立頁面（不使用 # 錨點）
   { label: "關於我們", en: "ABOUT", href: "/about" },
   { label: "服務項目", en: "SERVICE", href: "/services" },
-  { label: "文章專欄", en: "ARTICLES", href: "/blog" },
+  { label: "文章專欄", en: "ARTICLES", href: "/articles" },
   { label: "常見問題", en: "FAQ", href: "/faq" },
   { label: "聯絡我們", en: "CONTACT", href: "/contact", cta: "solid" },
   {
@@ -164,15 +169,28 @@ export const COMPANY_FAQS = [
   },
 ];
 
-/** Organization 結構化資料（首頁、文章 publisher 共用） */
+export const ORGANIZATION_ID = absoluteUrl("/#organization");
+export const WEBSITE_ID = absoluteUrl("/#website");
+
+/** Organization 結構化資料：品牌中英文名稱、官網、核心業務、聯絡方式（首頁、文章 publisher 共用） */
 export function organizationJsonLd() {
   return {
     "@type": "Organization",
-    "@id": absoluteUrl("/#organization"),
+    "@id": ORGANIZATION_ID,
     name: COMPANY.name,
-    alternateName: COMPANY.nameEn,
+    alternateName: [COMPANY.nameEn.toUpperCase(), COMPANY.brandName],
+    description: COMPANY.businessSummary,
+    slogan: COMPANY.tagline,
     url: absoluteUrl("/"),
-    logo: absoluteUrl(COMPANY.logo),
+    logo: {
+      "@type": "ImageObject",
+      "@id": absoluteUrl("/#logo"),
+      url: absoluteUrl(COMPANY.logo),
+      width: 800,
+      height: 593,
+      caption: COMPANY.brandName,
+    },
+    image: { "@id": absoluteUrl("/#logo") },
     email: COMPANY.email,
     telephone: COMPANY.phoneIntl,
     address: {
@@ -183,7 +201,58 @@ export function organizationJsonLd() {
       streetAddress: COMPANY.street,
       addressCountry: "TW",
     },
+    contactPoint: {
+      "@type": "ContactPoint",
+      contactType: "customer service",
+      telephone: COMPANY.phoneIntl,
+      email: COMPANY.email,
+      availableLanguage: ["zh-TW"],
+      areaServed: "TW",
+      hoursAvailable: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: COMPANY.openingDays,
+        opens: COMPANY.opens,
+        closes: COMPANY.closes,
+      },
+    },
+    areaServed: { "@type": "Country", name: "Taiwan" },
+    knowsAbout: [
+      "人工智慧",
+      "AI 競賽平台",
+      "AI 解決方案",
+      "AI 顧問",
+      "AI 機器人",
+      "Artificial Intelligence",
+    ],
+    hasOfferCatalog: {
+      "@type": "OfferCatalog",
+      name: "帕亞科技服務項目",
+      url: absoluteUrl("/services"),
+      itemListElement: SERVICES.map((svc) => ({
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          "@id": absoluteUrl(`/services#${svc.id}`),
+          name: svc.title,
+          description: svc.desc,
+        },
+      })),
+    },
     sameAs: [COMPANY.facebook],
+  };
+}
+
+/** WebSite 結構化資料：網站名稱（中英文）、網址、語言與發行者 */
+export function websiteJsonLd() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    url: absoluteUrl("/"),
+    name: COMPANY.name,
+    alternateName: [COMPANY.brandName, COMPANY.nameEn.toUpperCase()],
+    description: SITE_DESCRIPTION,
+    inLanguage: SITE_LOCALE,
+    publisher: { "@id": ORGANIZATION_ID },
   };
 }
 

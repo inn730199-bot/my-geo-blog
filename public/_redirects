@@ -1,0 +1,5 @@
+# Cloudflare Workers Static Assets 轉址規則（next build 會複製到 out/）
+# 文章專欄由 /blog 改為 /articles：舊網址永久轉址，保留既有收錄與外部連結
+/blog /articles 301
+/blog/ /articles 301
+/blog/* /articles/:splat 301

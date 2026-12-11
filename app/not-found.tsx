@@ -16,7 +16,7 @@ export default function NotFound() {
         <Link className="btn" href="/">
           回到首頁
         </Link>
-        <Link className="btn btn--ghost" href="/blog">
+        <Link className="btn btn--ghost" href="/articles">
           文章專欄
         </Link>
         <Link className="btn btn--ghost" href="/contact">

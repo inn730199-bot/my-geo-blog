@@ -39,12 +39,17 @@ export function SiteHeader() {
         </button>
 
         <div className="site-branding">
-          <Link className="text-logo" href="/" rel="home">
+          <Link
+            className="text-logo"
+            href="/"
+            rel="home"
+            aria-label={`${COMPANY.brandName}｜回到首頁`}
+          >
             <span className="text-logo__mark text-logo__mark--img">
               <Image
                 className="text-logo__img"
                 src={COMPANY.logo}
-                alt={`${COMPANY.name} 標誌`}
+                alt={COMPANY.brandName}
                 width={800}
                 height={593}
                 priority

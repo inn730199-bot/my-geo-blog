@@ -4,7 +4,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { SectionTitle } from "@/components/SectionTitle";
 import {
   COMPANY_FAQS,
+  ORGANIZATION_ID,
   SITE_LOCALE,
+  WEBSITE_ID,
   absoluteUrl,
   jsonLdString,
   pageMetadata,
@@ -15,12 +17,17 @@ const DESCRIPTION = "整理客戶最常詢問帕亞科技的問題：服務內�
 export const metadata: Metadata = pageMetadata("常見問題", DESCRIPTION, "/faq");
 
 export default function FaqPage() {
+  // FAQPage 由 COMPANY_FAQS 自動產生，與頁面上顯示的問答完全一致
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "@id": absoluteUrl("/faq#faq"),
     url: absoluteUrl("/faq"),
+    name: "帕亞科技常見問題",
+    description: DESCRIPTION,
     inLanguage: SITE_LOCALE,
+    isPartOf: { "@id": WEBSITE_ID },
+    about: { "@id": ORGANIZATION_ID },
     mainEntity: COMPANY_FAQS.map((faq) => ({
       "@type": "Question",
       name: faq.question,

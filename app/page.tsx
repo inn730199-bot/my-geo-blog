@@ -7,17 +7,21 @@ import { SectionTitle } from "@/components/SectionTitle";
 import { getAllPosts } from "@/lib/posts";
 import {
   COMPANY,
+  COMPANY_FAQS,
   HERO_SLIDES,
+  ORGANIZATION_ID,
   SERVICES,
   SITE_DESCRIPTION,
   SITE_LOCALE,
   SITE_NAME,
+  WEBSITE_ID,
   absoluteUrl,
   jsonLdString,
   organizationJsonLd,
+  websiteJsonLd,
 } from "@/lib/site";
 
-/** 首頁：幻燈片 → 公司介紹 → 服務項目 → 最新消息 → 聯絡我們 */
+/** 首頁：幻燈片（含全頁唯一 h1）→ 公司介紹 → 服務項目 → 最新消息 → 聯絡我們 */
 export default function Home() {
   const posts = getAllPosts();
   const latest = posts.slice(0, 6);
@@ -26,21 +30,28 @@ export default function Home() {
     "@context": "https://schema.org",
     "@graph": [
       organizationJsonLd(),
+      websiteJsonLd(),
       {
-        "@type": "Blog",
+        "@type": "WebPage",
+        "@id": absoluteUrl("/#webpage"),
+        url: absoluteUrl("/"),
         name: SITE_NAME,
         description: SITE_DESCRIPTION,
-        url: absoluteUrl("/"),
         inLanguage: SITE_LOCALE,
-        publisher: { "@id": absoluteUrl("/#organization") },
-        blogPost: posts.map((post) => ({
-          "@type": "BlogPosting",
-          headline: post.title,
-          url: absoluteUrl(`/blog/${post.slug}`),
-          datePublished: post.publishedAt,
-          dateModified: post.updatedAt,
-          author: { "@type": "Person", name: post.author.name },
-        })),
+        isPartOf: { "@id": WEBSITE_ID },
+        about: { "@id": ORGANIZATION_ID },
+        primaryImageOfPage: { "@id": absoluteUrl("/#logo") },
+        // 首頁精選的最新文章（完整列表在 /articles）
+        mainEntity: {
+          "@type": "ItemList",
+          name: "最新消息",
+          itemListElement: latest.map((post, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            url: absoluteUrl(`/articles/${post.slug}`),
+            name: post.title,
+          })),
+        },
       },
     ],
   };
@@ -52,18 +63,21 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }}
       />
 
-      <HeroSlider slides={HERO_SLIDES} />
+      <HeroSlider
+        slides={HERO_SLIDES}
+        heading={`${COMPANY.brandName}｜${COMPANY.tagline}`}
+      />
 
-      <section className="section home-intro" id="about" aria-labelledby="home-h1">
+      <section className="section home-intro" id="about" aria-labelledby="home-about-title">
         <div className="container home-intro__inner">
           <div className="home-intro__head">
             <p className="eyebrow" lang="en">
               ABOUT US
             </p>
-            <h1 id="home-h1" className="home-intro__title">
+            <h2 id="home-about-title" className="home-intro__title">
               {COMPANY.name}
               <span>{COMPANY.tagline}</span>
-            </h1>
+            </h2>
           </div>
           <div className="home-intro__body">
             <p className="home-intro__lead">{COMPANY.introTitle}</p>
@@ -71,7 +85,7 @@ export default function Home() {
               <p key={para}>{para}</p>
             ))}
             <Link className="text-link" href="/about">
-              更多關於我們 <Icon name="arrow" size={18} />
+              更多關於帕亞科技 <Icon name="arrow" size={18} />
             </Link>
           </div>
         </div>
@@ -116,8 +130,32 @@ export default function Home() {
             <p className="center">目前還沒有文章。</p>
           )}
           <p className="center">
-            <Link className="btn btn--ghost" href="/blog">
-              看更多文章
+            <Link className="btn btn--ghost" href="/articles">
+              查看全部文章專欄
+            </Link>
+          </p>
+        </div>
+      </section>
+
+      {/* 精選常見問題：完整問答與 FAQPage 結構化資料在獨立頁面 /faq */}
+      <section
+        className="section section--soft home-faq"
+        id="faq"
+        aria-labelledby="home-faq-title"
+      >
+        <div className="container home-faq__inner">
+          <SectionTitle id="home-faq-title" zh="常見問題" en="FAQ" />
+          <div className="entry-content home-faq__list">
+            {COMPANY_FAQS.slice(0, 3).map((faq) => (
+              <details key={faq.question}>
+                <summary>{faq.question}</summary>
+                <p>{faq.answer}</p>
+              </details>
+            ))}
+          </div>
+          <p className="center">
+            <Link className="btn btn--ghost" href="/faq">
+              查看全部常見問題
             </Link>
           </p>
         </div>
@@ -142,8 +180,8 @@ export default function Home() {
             </p>
             <p>
               <a className="btn" href={COMPANY.formUrl} target="_blank" rel="noopener">
-                填寫諮詢表單
-                <span className="screen-reader-text">（另開新分頁）</span>
+                填寫 AI 導入諮詢表單
+                <span className="screen-reader-text">（Google 表單，另開新分頁）</span>
               </a>
             </p>
           </div>

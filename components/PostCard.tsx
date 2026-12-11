@@ -9,7 +9,7 @@ export function PostCard({
   post: PostMeta;
   heading?: "h2" | "h3";
 }) {
-  const href = `/blog/${post.slug}`;
+  const href = `/articles/${post.slug}`;
   return (
     <article className="card">
       <Link className="card__thumb" href={href} tabIndex={-1} aria-hidden="true">
