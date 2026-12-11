@@ -46,7 +46,7 @@ export function SiteHeader() {
                 src={COMPANY.logo}
                 alt={`${COMPANY.name} 標誌`}
                 width={800}
-                height={726}
+                height={593}
                 priority
               />
             </span>
