@@ -71,19 +71,179 @@ export const COMPANY = {
 
 export const COMPANY_ADDRESS = `${COMPANY.postal}${COMPANY.city}${COMPANY.district}${COMPANY.street}`;
 
-/** 主選單：中文大字＋英文小字；cta = 按鈕樣式 */
+/** 主選單：中文大字＋英文小字；cta = 按鈕樣式；children = 下拉子選單 */
 export type NavItem = {
   label: string;
   en: string;
   href: string;
   cta?: "solid" | "outline";
   external?: boolean;
+  children?: { label: string; href: string }[];
 };
+
+/* =========================================================
+   服務項目：首頁卡片、/services 總覽、三個服務子頁面、導覽列下拉選單、
+   sitemap 與 Service 結構化資料都從這裡讀取。id 即子頁面網址 /services/{id}。
+   ========================================================= */
+export type ServiceInfo = {
+  id: string;
+  /** 中文名稱（子頁 h1 與 <title>） */
+  title: string;
+  /** 英文副標 */
+  en: string;
+  /** 所屬主軸 */
+  pillar: "AI教育平台" | "人工智慧產品";
+  /** 卡片短說明 */
+  desc: string;
+  /** 子頁面 meta description */
+  metaDescription: string;
+  /** 子頁面開頭的引言段落 */
+  lead: string[];
+  audience: string;
+  scope: string;
+  /** 服務內容重點（子頁面 h2 區塊） */
+  features: { title: string; desc: string }[];
+  /** 合作流程 */
+  steps: { title: string; desc: string }[];
+};
+
+export const SERVICES: ServiceInfo[] = [
+  {
+    id: "ai-education-platform",
+    title: "AI教育平台",
+    en: "AI EDUCATION PLATFORM",
+    pillar: "AI教育平台",
+    desc: "結合 PAIA Arena 人工智慧競賽平台，提供線上題庫與 AI 實作練習環境，讓學習者在真實題目中累積實作經驗。",
+    metaDescription:
+      "帕亞科技的 AI教育平台以 PAIA Arena 人工智慧競賽系統為核心，提供線上題庫、AI 實作練習環境，以及校園與企業 AI 教學培訓方案，讓學習者在真實題目中練出 AI 實力。",
+    lead: [
+      "帕亞科技的 AI教育平台以 PAIA Arena 人工智慧競賽系統為核心，讓學習者在真實題目中動手實作，而不只是聽講。",
+      "從線上題庫、AI 實作練習環境，到為學校與企業規劃的 AI 教學培訓方案，我們協助老師、講師與學習者把 AI 知識轉化為能實際運用的能力。",
+    ],
+    audience: "學校、教育單位、企業內訓、想自學 AI 的學習者",
+    scope: "線上題庫、AI 實作練習環境、競賽活動、成績紀錄、校園與企業 AI 教學培訓",
+    features: [
+      {
+        title: "PAIA Arena 人工智慧競賽系統",
+        desc: "提供 AI 競賽與練習的線上環境，學習者可以在平台上挑戰題目、參加競賽活動，並查看自己的成績紀錄。",
+      },
+      {
+        title: "線上題庫",
+        desc: "以實際應用情境設計的 AI 題目，讓學習者從題目中理解問題、設計方法並驗證成果。",
+      },
+      {
+        title: "AI 實作練習環境",
+        desc: "在線上環境中直接動手實作與測試，減少環境設定的門檻，把時間花在學習 AI 本身。",
+      },
+      {
+        title: "校園與企業 AI 教學培訓方案",
+        desc: "協助學校與企業規劃 AI 課程、實作教學與競賽活動，依學員程度與目標調整內容，適合課堂教學與企業內訓。",
+      },
+    ],
+    steps: [
+      { title: "需求了解", desc: "了解學校或企業的教學目標、學員程度與課程時程。" },
+      { title: "方案規劃", desc: "規劃適合的題目、練習內容、課程或競賽活動。" },
+      { title: "教學與實作", desc: "透過 PAIA Arena 進行實作練習、課程與競賽。" },
+      { title: "成果回顧", desc: "依成績紀錄與學習成果檢討，調整下一階段的內容。" },
+    ],
+  },
+  {
+    id: "ai-solutions",
+    title: "AI解決方案與顧問",
+    en: "AI SOLUTIONS & CONSULTING",
+    pillar: "人工智慧產品",
+    desc: "依據企業的流程與資料現況，規劃並建置合適的 AI 應用軟體與網頁。",
+    metaDescription:
+      "帕亞科技提供 AI解決方案與顧問服務：依據企業流程與資料現況，規劃並建置客製化 AI 應用軟體、進行系統整合，並提供企業 AI 導入顧問與上線後維護。",
+    lead: [
+      "想導入 AI，卻不確定從哪裡開始？帕亞科技從企業的實際流程與資料現況出發，找出 AI 真正能發揮效益的地方。",
+      "我們規劃並建置客製化 AI 應用軟體，整合既有系統，並以顧問角色陪伴企業從需求釐清、規劃、建置到上線維護。",
+    ],
+    audience: "想導入 AI 但不確定從哪裡開始的企業",
+    scope: "需求訪談、資料盤點、系統規劃、軟體與網頁建置、系統整合、上線後維護",
+    features: [
+      {
+        title: "企業 AI 導入顧問",
+        desc: "透過需求訪談與資料盤點，了解流程中的痛點與可用資料，提出合適的 AI 導入方向與優先順序。",
+      },
+      {
+        title: "客製化 AI 應用軟體",
+        desc: "依企業的流程需求，規劃並建置 AI 應用軟體與網頁，讓 AI 成為日常工作中實際使用的工具。",
+      },
+      {
+        title: "系統整合",
+        desc: "將 AI 功能與企業既有的系統與資料串接，減少重複作業，讓導入後的流程順暢運作。",
+      },
+      {
+        title: "上線維護與教育訓練",
+        desc: "系統上線後持續維護與調整，並協助團隊熟悉操作方式，讓 AI 長期發揮效益。",
+      },
+    ],
+    steps: [
+      { title: "需求訪談", desc: "了解企業流程、痛點與期望達成的目標。" },
+      { title: "資料盤點與規劃", desc: "盤點可用資料，規劃系統架構與導入範圍。" },
+      { title: "建置與整合", desc: "開發 AI 應用軟體與網頁，並與既有系統整合。" },
+      { title: "上線與維護", desc: "協助上線、教育訓練，並提供後續維護。" },
+    ],
+  },
+  {
+    id: "ai-robotics",
+    title: "AI機器人",
+    en: "AI ROBOTICS",
+    pillar: "人工智慧產品",
+    desc: "依據醫院或工廠需求，開發能協助完成工作項目的 AI 機器人。",
+    metaDescription:
+      "帕亞科技依據醫院與工廠的現場實務需求，開發能協助執行巡檢、搬運與各類場域任務的智慧 AI機器人，提供從需求評估、功能設計、開發測試到導入的完整解決方案。",
+    lead: [
+      "醫院與工廠的現場，有許多重複、耗費人力的工作。帕亞科技依據現場的實務需求，開發能協助完成這些工作項目的智慧 AI機器人。",
+      "從現場需求評估、機器人功能設計、開發與測試，到實際導入場域，我們與客戶一起確認機器人真正能幫上忙。",
+    ],
+    audience: "醫院、工廠等需要減輕人力負擔的場域",
+    scope: "現場需求評估、機器人功能設計、開發、測試與導入",
+    features: [
+      {
+        title: "巡檢任務",
+        desc: "協助執行例行性的場域巡檢，減少人員反覆往返，讓人力專注在需要判斷與處理的工作。",
+      },
+      {
+        title: "搬運任務",
+        desc: "協助場域內的物品搬運，降低人員搬運的負擔與往返時間。",
+      },
+      {
+        title: "客製化場域任務",
+        desc: "依醫院或工廠的實際工作項目，設計機器人的功能與作業流程，而不是套用制式產品。",
+      },
+      {
+        title: "測試與現場導入",
+        desc: "在真實場域中測試與調整，確認機器人能穩定配合現場的作業方式後再正式導入。",
+      },
+    ],
+    steps: [
+      { title: "現場需求評估", desc: "實地了解場域環境、工作項目與人力負擔。" },
+      { title: "功能設計", desc: "依需求設計機器人的功能與作業流程。" },
+      { title: "開發與測試", desc: "開發機器人並在場域中測試、調整。" },
+      { title: "導入與維護", desc: "正式導入現場，並提供後續支援。" },
+    ],
+  },
+];
+
+export function getService(id: string): ServiceInfo | undefined {
+  return SERVICES.find((svc) => svc.id === id);
+}
+
+export function serviceUrl(id: string): string {
+  return `/services/${id}`;
+}
 
 export const NAV_ITEMS: NavItem[] = [
   // 每個選單項目都指向可被搜尋引擎個別收錄的獨立頁面（不使用 # 錨點）
   { label: "關於我們", en: "ABOUT", href: "/about" },
-  { label: "服務項目", en: "SERVICE", href: "/services" },
+  {
+    label: "服務項目",
+    en: "SERVICE",
+    href: "/services",
+    children: SERVICES.map((svc) => ({ label: svc.title, href: serviceUrl(svc.id) })),
+  },
   { label: "文章專欄", en: "ARTICLES", href: "/articles" },
   { label: "常見問題", en: "FAQ", href: "/faq" },
   { label: "聯絡我們", en: "CONTACT", href: "/contact", cta: "solid" },
@@ -95,31 +255,6 @@ export const NAV_ITEMS: NavItem[] = [
     external: true,
   },
 ];
-
-/** 服務項目（首頁卡片與服務項目頁共用） */
-export const SERVICES = [
-  {
-    id: "paia-platform",
-    title: "AI教育平台",
-    desc: "提供 AI 競賽與練習的線上環境，讓學習者在真實題目中累積實作經驗。",
-    audience: "學校、教育單位、企業內訓、想自學 AI 的學習者",
-    scope: "線上題目、練習環境、競賽活動與成績紀錄",
-  },
-  {
-    id: "ai-solutions",
-    title: "AI 解決方案與顧問",
-    desc: "依據企業的流程與資料現況，規劃並建置合適的 AI 應用軟體與網頁。",
-    audience: "想導入 AI 但不確定從哪裡開始的企業",
-    scope: "需求訪談、資料盤點、系統規劃、軟體與網頁建置、上線後維護",
-  },
-  {
-    id: "ai-robot",
-    title: "AI 機器人",
-    desc: "依據醫院或工廠需求，開發能協助完成工作項目的 AI 機器人。",
-    audience: "醫院、工廠等需要減輕人力負擔的場域",
-    scope: "現場需求評估、機器人功能設計、開發、測試與導入",
-  },
-] as const;
 
 /** 首頁幻燈片 */
 export type HeroSlide = {
@@ -140,7 +275,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle:
       "PAIA 人工智慧競賽平台提供 AI 競賽與練習的線上環境，讓學習者累積實作經驗。",
     btnText: "認識競賽平台",
-    btnHref: "/services#paia-platform",
+    btnHref: "/services/ai-education-platform",
     image: "/images/hero-slide-1.webp",
     align: "left",
   },
@@ -156,7 +291,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     title: "為醫院與工廠打造 AI 機器人",
     subtitle: "依現場需求開發能協助完成工作項目的 AI 機器人。",
     btnText: "了解 AI 機器人",
-    btnHref: "/services#ai-robot",
+    btnHref: "/services/ai-robotics",
     background: "navy",
     align: "right",
   },
@@ -266,8 +401,9 @@ export function organizationJsonLd() {
         "@type": "Offer",
         itemOffered: {
           "@type": "Service",
-          "@id": absoluteUrl(`/services#${svc.id}`),
+          "@id": absoluteUrl(`${serviceUrl(svc.id)}#service`),
           name: svc.title,
+          url: absoluteUrl(serviceUrl(svc.id)),
           description: svc.desc,
         },
       })),

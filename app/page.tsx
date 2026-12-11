@@ -19,6 +19,7 @@ import {
   WEBSITE_ID,
   absoluteUrl,
   jsonLdString,
+  serviceUrl,
   organizationJsonLd,
   websiteJsonLd,
 } from "@/lib/site";
@@ -115,7 +116,7 @@ export default function Home() {
                 </span>
                 <h3 className="service-card__title">{svc.title}</h3>
                 <p className="service-card__desc">{svc.desc}</p>
-                <Link className="text-link" href={`/services#${svc.id}`}>
+                <Link className="text-link" href={serviceUrl(svc.id)}>
                   了解更多
                   <span className="screen-reader-text">：{svc.title}</span>
                   <Icon name="arrow" size={18} />

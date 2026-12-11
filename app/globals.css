@@ -353,6 +353,53 @@ p {
   color: var(--c-primary-dark);
 }
 
+/* 下拉子選單（服務項目）：桌機以滑鼠懸停或鍵盤聚焦顯示 */
+.site-nav .sub-toggle {
+  display: none;
+}
+.site-nav .sub-menu {
+  list-style: none;
+  margin: 0;
+  padding: 8px;
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  min-width: 230px;
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, 6px);
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  z-index: 60;
+}
+.site-nav .menu-item-has-children:hover > .sub-menu,
+.site-nav .menu-item-has-children:focus-within > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+}
+.site-nav .sub-menu a {
+  display: flex;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  color: var(--c-text);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav .sub-menu__num {
+  color: var(--c-primary);
+}
+.site-nav .sub-menu a:hover,
+.site-nav .sub-menu .current-menu-item > a {
+  background: var(--c-primary-light);
+  color: var(--c-primary);
+}
+
 /* ---------- 麵包屑 ---------- */
 .breadcrumbs {
   background: var(--c-bg-soft);
@@ -1112,6 +1159,144 @@ a.tag:hover {
   display: grid;
   gap: 28px;
 }
+/* 服務子頁面的分頁切換列 */
+.service-tabs {
+  margin-bottom: 36px;
+}
+.service-tabs ul {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--c-bg-soft);
+  border: 1px solid var(--c-line);
+  border-radius: 12px;
+}
+.service-tabs__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 100%;
+  padding: 12px 10px;
+  border-radius: 8px;
+  color: var(--c-text);
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.service-tabs__num {
+  font-size: 0.85em;
+  color: var(--c-primary);
+}
+.service-tabs__link:hover {
+  background: #fff;
+  color: var(--c-primary);
+}
+.service-tabs__link.is-active {
+  background: var(--c-primary);
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+.service-tabs__link.is-active .service-tabs__num {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* 服務子頁面內容 */
+.service-detail__block {
+  margin-top: 48px;
+}
+.service-detail__block > h2,
+.service-cta h2 {
+  font-size: 1.5rem;
+  color: var(--c-heading);
+  margin: 0 0 20px;
+  padding-left: 14px;
+  border-left: 4px solid var(--c-primary);
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.feature-card {
+  background: #fff;
+  border: 1px solid var(--c-line);
+  border-top: 4px solid var(--c-primary);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 22px 24px;
+}
+.feature-card__title {
+  font-size: 1.15rem;
+  color: var(--c-heading);
+  margin: 0 0 8px;
+}
+.feature-card p {
+  margin: 0;
+  color: var(--c-muted);
+}
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  counter-reset: step;
+}
+.step-list li {
+  counter-increment: step;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  background: var(--c-bg-soft);
+  border-radius: var(--radius);
+}
+.step-list li::before {
+  content: "STEP " counter(step);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--c-primary);
+}
+.step-list strong {
+  color: var(--c-heading);
+}
+.step-list span {
+  font-size: 0.95rem;
+  color: var(--c-muted);
+}
+.service-cta {
+  margin-top: 56px;
+  padding: 32px;
+  border-radius: 14px;
+  background: var(--c-primary-light);
+}
+.service-cta h2 {
+  border-left: 0;
+  padding-left: 0;
+}
+.service-cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 0;
+}
+.service-detail__others {
+  margin-top: 48px;
+}
+.service-detail__others ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+}
 /* 服務項目頁的兩大主軸（AI教育平台／人工智慧產品） */
 .service-pillar {
   margin-top: 56px;
@@ -1373,6 +1558,62 @@ a.tag:hover {
     margin: 12px 0 0;
     justify-content: center;
     gap: 10px;
+  }
+
+  /* 手機版子選單：右側按鈕點擊展開 */
+  .site-nav .menu > li.menu-item-has-children {
+    display: grid;
+    grid-template-columns: 1fr 48px;
+  }
+  .site-nav .sub-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
+    background: none;
+    color: var(--c-text);
+    cursor: pointer;
+  }
+  .site-nav .sub-toggle svg {
+    transform: rotate(90deg);
+    transition: transform 0.18s ease;
+  }
+  .site-nav .is-sub-open > .sub-toggle svg {
+    transform: rotate(-90deg);
+  }
+  .site-nav .sub-menu,
+  .site-nav .menu-item-has-children:hover > .sub-menu,
+  .site-nav .menu-item-has-children:focus-within > .sub-menu {
+    grid-column: 1 / -1;
+    position: static;
+    min-width: 0;
+    padding: 4px 0 4px 16px;
+    border: 0;
+    border-bottom: 1px solid var(--c-line);
+    border-radius: 0;
+    box-shadow: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+  /* 有 JavaScript 時預設收合；沒有 JavaScript 時直接展開 */
+  .site-header.is-hydrated .menu-item-has-children:not(.is-sub-open) > .sub-menu {
+    display: none;
+  }
+
+  .service-tabs ul {
+    grid-template-columns: 1fr;
+  }
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+  .step-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .service-cta {
+    padding: 24px 20px;
   }
 
   /* 固定按鈕改成底部一排 */
