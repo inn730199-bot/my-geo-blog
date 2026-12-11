@@ -111,7 +111,10 @@ export type HeroSlide = {
   subtitle: string;
   btnText: string;
   btnHref: string;
-  image: string;
+  /** 背景圖；不設定時改用 background 指定的 CSS 背景 */
+  image?: string;
+  /** CSS 背景樣式（對應 .hero__slide--{background}） */
+  background?: "navy";
   align: "left" | "center" | "right";
 };
 
@@ -138,7 +141,7 @@ export const HERO_SLIDES: HeroSlide[] = [
     subtitle: "依現場需求開發能協助完成工作項目的 AI 機器人。",
     btnText: "了解 AI 機器人",
     btnHref: "/services#ai-robot",
-    image: "/images/hero-slide-3.webp",
+    background: "navy",
     align: "right",
   },
 ];

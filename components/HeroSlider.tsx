@@ -54,23 +54,25 @@ export function HeroSlider({
           <div
             key={slide.title}
             className={`hero__slide hero__slide--${slide.align} hero__slide--light${
-              i === index ? " is-active" : ""
-            }`}
+              slide.background ? ` hero__slide--${slide.background}` : ""
+            }${i === index ? " is-active" : ""}`}
             role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} / ${slides.length}`}
             aria-hidden={i !== index}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element -- 靜態輸出，直接使用原圖 */}
-            <img
-              className="hero__img"
-              src={slide.image}
-              alt=""
-              width={1920}
-              height={720}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : undefined}
-            />
+            {slide.image && (
+              // eslint-disable-next-line @next/next/no-img-element -- 靜態輸出，直接使用原圖
+              <img
+                className="hero__img"
+                src={slide.image}
+                alt=""
+                width={1920}
+                height={720}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : undefined}
+              />
+            )}
             <div className="hero__content">
               <div className="hero__inner">
                 {/* 用 p：輪播切換時不會出現多個標題，h1 只有上方固定的一個 */}

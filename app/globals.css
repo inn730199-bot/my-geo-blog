@@ -838,6 +838,13 @@ a.tag:hover {
   transition: opacity 0.8s ease, visibility 0s;
   z-index: 1;
 }
+/* 深藍色背景（不用圖片）：深藍漸層＋右側兩個淡色圓形，與其他張的圖樣一致 */
+.hero__slide--navy {
+  background:
+    radial-gradient(circle at 78% 35%, rgba(255, 255, 255, 0.07) 0 17vw, transparent calc(17vw + 1px)),
+    radial-gradient(circle at 90% 95%, rgba(255, 255, 255, 0.07) 0 10vw, transparent calc(10vw + 1px)),
+    linear-gradient(120deg, #0d1f33 0%, #0a2f5c 55%, #08427e 100%);
+}
 .hero__img {
   position: absolute;
   inset: 0;
