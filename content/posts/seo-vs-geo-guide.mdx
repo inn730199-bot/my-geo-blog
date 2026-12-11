@@ -1,0 +1,50 @@
+---
+title: "SEO 與 GEO 有什麼不同？2026 年內容最佳化入門指南"
+description: "用一張表看懂傳統搜尋引擎最佳化（SEO）與生成式引擎最佳化（GEO）的差異，並了解結構化資料如何讓 AI 更容易引用你的內容。"
+publishedAt: "2026-12-01"
+updatedAt: "2026-12-11"
+author:
+  name: "王小明"
+  jobTitle: "內容策略顧問"
+  url: "https://example.com/authors/xiaoming"
+reviewer:
+  name: "陳美玲"
+  jobTitle: "資深 SEO 工程師"
+  url: "https://example.com/authors/meiling"
+faqs:
+  - question: "GEO 是什麼？"
+    answer: "GEO（Generative Engine Optimization，生成式引擎最佳化）是讓內容更容易被 ChatGPT、Gemini、Perplexity 等 AI 回答引擎理解、摘要並引用的最佳化方法。"
+  - question: "做了 GEO 還需要做 SEO 嗎？"
+    answer: "需要。多數 AI 回答引擎仍仰賴搜尋索引取得資料，良好的 SEO 基礎（可爬取、速度快、語意清楚）是 GEO 的前提。"
+  - question: "結構化資料對 GEO 有幫助嗎？"
+    answer: "有幫助。Article、Person、FAQPage 等 JSON-LD 能明確告訴機器誰寫的、誰審閱的、何時更新，以及問題與答案的對應關係，提升內容被正確引用的機會。"
+---
+
+## 什麼是 SEO 與 GEO？
+
+**SEO**（Search Engine Optimization）的目標是讓網頁在 Google 等搜尋結果中排名更前面；
+**GEO**（Generative Engine Optimization）的目標則是讓 AI 回答引擎在生成答案時，**引用並標註**你的內容。
+
+兩者並不衝突，而是互補：SEO 讓內容被找到，GEO 讓內容被「說出來」。
+
+## 一張表看懂差異
+
+| 比較項目 | SEO | GEO |
+| --- | --- | --- |
+| 主要對象 | 搜尋引擎排名演算法 | 大型語言模型與 AI 回答引擎 |
+| 成功指標 | 排名、點擊率、自然流量 | 被引用次數、品牌提及、答案佔有率 |
+| 內容形式 | 關鍵字、標題、內部連結 | 清楚定義、可摘錄的段落、問答格式 |
+| 信任訊號 | 反向連結、網域權威 | 作者資歷、審閱者、更新日期、資料來源 |
+| 技術重點 | 爬取、索引、速度、行動版 | 結構化資料、語意化 HTML、純靜態可讀內容 |
+
+## 實作重點清單
+
+1. **輸出純靜態 HTML**：讓爬蟲與 AI 不需執行 JavaScript 就能讀到完整內容。
+2. **加入 JSON-LD**：本站每篇文章都自動輸出 `Article`、`Person` 與 `FAQPage` 結構化資料。
+3. **標示作者與審閱者**：展現專業度與可信度（E-E-A-T）。
+4. **保持更新日期**：`updatedAt` 會同步寫入結構化資料與 sitemap。
+5. **用問答段落收尾**：FAQ 是 AI 最容易直接摘錄的格式。
+
+## 結語
+
+把網站做成快速、可爬取、語意清楚的純靜態部落格，是同時兼顧 SEO 與 GEO 最穩健的起點。
